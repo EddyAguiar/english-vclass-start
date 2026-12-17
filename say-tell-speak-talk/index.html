@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="English VClass — Aula • Communication Verbs in Past, Present and Future Simple">
+<title>English VClass • Communication Verbs — Past, Present & Future</title>
+<style>
+:root{
+  --primary:#123c69;
+  --secondary:#1f7a8c;
+  --accent:#f4b942;
+  --light:#f4f7fb;
+  --dark:#17202a;
+  --muted:#667085;
+  --green:#16803c;
+  --green-bg:#eaf7ee;
+  --red:#c62828;
+  --red-bg:#fdecec;
+  --white:#fff;
+  --shadow:0 8px 24px rgba(18,60,105,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  padding:28px 16px 34px;
+}
+.header-inner{max-width:980px;margin:auto}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.05rem}
+header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:12px 0 8px}
+header p{margin:0;opacity:.95;font-size:1rem}
+.progress-wrap{margin-top:22px;background:rgba(255,255,255,.2);border-radius:99px;height:10px;overflow:hidden}
+.progress{width:10%;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:white;border-bottom:1px solid #e5e7eb;
+  overflow-x:auto;white-space:nowrap;
+}
+nav .nav-inner{max-width:980px;margin:auto;display:flex}
+nav a{
+  display:inline-block;padding:12px 14px;color:var(--primary);
+  text-decoration:none;font-weight:700;font-size:.9rem;
+}
+nav a.done::after{content:" ✓";color:var(--green);font-weight:800}
+main{max-width:980px;margin:auto;padding:20px 14px 50px}
+.card{
+  background:white;border-radius:var(--radius);padding:22px;
+  margin:18px 0;box-shadow:var(--shadow);
+}
+.card h2{color:var(--primary);margin-top:0;font-size:1.45rem}
+.card h3{color:var(--secondary);margin-bottom:8px}
+.badge{
+  display:inline-block;background:#e8f2fb;color:var(--primary);
+  padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800;
+}
+.goal-list{padding-left:20px}
+.goal-list li{margin:7px 0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px}
+th,td{padding:12px;border-bottom:1px solid #e8ebef;text-align:left}
+th{background:#eef4fa;color:var(--primary)}
+.example{
+  background:#f8fafc;border-left:5px solid var(--secondary);
+  padding:13px 15px;margin:12px 0;border-radius:8px;
+}
+.example-audio{
+  display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;
+}
+.audio-btn{
+  background:#eaf0f6;border:1px solid #d0d9e6;
+  border-radius:30px;padding:4px 12px;font-size:.75rem;
+  font-weight:700;color:var(--primary);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.audio-btn:hover{background:#d0d9e6}
+.audio-btn.playing{background:var(--secondary);color:white;border-color:var(--secondary)}
+.en{font-weight:700;color:var(--primary)}
+.pt{color:var(--muted)}
+.tip{
+  background:#fff8e7;border-left:5px solid var(--accent);
+  padding:14px;border-radius:8px;margin-top:14px;
+}
+.exercise{
+  border:1px solid #e3e8ef;border-radius:14px;padding:16px;margin:14px 0;
+}
+input[type="text"],textarea,select{
+  width:100%;padding:12px;border:1px solid #ccd5df;border-radius:10px;
+  font:inherit;background:white;
+}
+textarea{min-height:110px;resize:vertical}
+button{
+  border:0;border-radius:12px;padding:12px 17px;
+  background:var(--primary);color:white;font-weight:800;
+  cursor:pointer;font-size:1rem;
+}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:var(--secondary)}
+button.light{background:#eaf0f6;color:var(--primary)}
+.feedback{
+  margin-top:10px;padding:11px;border-radius:10px;font-weight:700;display:none;
+}
+.feedback.correct{display:block;background:var(--green-bg);color:var(--green)}
+.feedback.wrong{display:block;background:var(--red-bg);color:var(--red)}
+.option{
+  display:block;width:100%;text-align:left;margin:8px 0;
+  background:#f5f7fa;color:var(--dark);border:1px solid #dce2e9;
+}
+.option.correct{background:var(--green-bg);border-color:#9ed7ae;color:var(--green)}
+.option.wrong{background:var(--red-bg);border-color:#efaaaa;color:var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.score{
+  text-align:center;background:#eef4fa;border-radius:16px;padding:20px;
+  margin-top:20px;
+}
+.score strong{font-size:2.2rem;color:var(--primary)}
+.audio-box{
+  text-align:center;background:#f5f8fb;border-radius:15px;padding:20px;
+}
+#transcript{display:none;margin-top:15px}
+.speaking-card{
+  background:linear-gradient(135deg,#f5f8fb,#ffffff);
+  border:1px solid #e0e7ef;
+}
+footer{
+  text-align:center;margin-top:30px;padding:28px 15px;
+  color:#777;background:white;border-top:1px solid #e5e7eb;
+}
+footer .copyright{font-weight:700}
+.small{font-size:.88rem;color:var(--muted)}
+.hidden{display:none}
+@media(max-width:600px){
+  header{padding-top:23px}
+  .card{padding:18px;margin:14px 0}
+  nav a{padding:11px 12px;font-size:.82rem}
+  button{width:100%;margin-top:5px}
+  .audio-btn{width:auto;margin-top:0}
+}
+
+/* English VClass shared lesson layout */
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(145deg,#f0f4fa 0%,#e6ecf5 100%);min-height:100vh;padding:16px;color:#1e2b3c;line-height:1.6}
+.app-container{max-width:800px;width:100%;margin:0 auto;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-radius:40px;box-shadow:0 20px 40px rgba(0,20,40,.15),0 8px 20px rgba(0,0,0,.05);padding:24px 20px 30px;border:1px solid rgba(255,255,255,.6)}
+header{background:transparent;color:#1e2b3c;padding:8px 4px 20px}
+header .header-inner{max-width:none}
+header .brand{color:#1e5f8e;font-size:1rem}
+header h1{font-size:clamp(1.8rem,5vw,2.35rem);font-weight:800;color:#0b2b4b;line-height:1.2;margin:12px 0 8px}
+header p{color:#2d4f6e;opacity:1}
+header .small{color:#45627d!important}
+.progress-wrap{background:#dce8f4;height:10px}
+.progress{background:#f4b942}
+nav{position:static;border:0;border-radius:24px;background:transparent;margin:0 0 16px}
+nav .nav-inner{max-width:none;display:flex;flex-wrap:wrap;gap:8px}
+nav a{background:#eef4fb;border:1px solid #cbdae9;border-radius:30px;padding:9px 13px;color:#1e5f8e}
+main{max-width:none;margin:0;padding:0}
+.card,.quiz-section{background:#fff;border:1px solid #d9e2ec;border-radius:28px;padding:22px 20px;margin:18px 0;box-shadow:0 10px 30px -8px rgba(0,30,60,.14)}
+.card h2,.quiz-header h2{color:#0b2b4b;font-size:1.35rem}
+.card h3{color:#1e5f8e}
+.example,.lesson-block,.exercise,.audio-box,.score{background:#f3f8fe;border:1px solid #cbdae9;border-radius:18px;padding:15px;margin:12px 0}
+.en{font-size:1.06rem;color:#0b2b4b;font-weight:700}
+.pt{color:#45627d}
+button{font-family:inherit}
+.audio-btn{border:1px solid #9bb8d2;background:#fff;color:#174b73;border-radius:18px;padding:6px 11px;font-size:.82rem;font-weight:700;cursor:pointer;width:auto;margin:3px}
+input[type=text],textarea,select{font:inherit;padding:12px;border:1.5px solid #cbdae9;border-radius:14px;background:white;color:#1e2b3c}
+button.secondary,button.light{border-radius:30px}
+footer{border-radius:24px;margin-top:24px;padding:20px 10px;background:#fff}
+.reveal-btn{border:1px solid #b8cde0;background:#f7fbff;color:#174b73;border-radius:16px;padding:6px 11px;font-size:.82rem;font-weight:700;cursor:pointer;margin:5px 4px 5px 0}
+.sentence-hidden{visibility:hidden}
+.translation-row{display:grid;grid-template-columns:1fr;gap:7px;padding:12px 0;border-bottom:1px solid #e4ebf2}
+.quick-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.quick-review-grid .example{margin:0}
+.feedback{padding:10px;border-radius:12px}
+@media(max-width:600px){body{padding:8px}.app-container{padding:16px 12px 22px;border-radius:28px}.card,.quiz-section{padding:17px 14px;border-radius:22px}nav a{font-size:.82rem;padding:8px 10px}}
+
+</style>
+</head>
+
+<body>
+<div class="app-container">
+
+<header>
+  <div class="header-inner">
+    <div class="brand">English VClass • Edson D'Aguiar</div>
+    <h1>🗣️ Communication Verbs: Past, Present & Future</h1>
+    <p>say · tell · speak · talk · ask · answer  •  Áudio US/UK</p>
+    <div class="progress-wrap" aria-label="Progresso da aula"><div class="progress" id="globalProgress"></div></div>
+    <p class="small" style="color:white;margin-top:8px"><span id="progressLabel">0</span>% concluído • Curso English Foundations • Módulo Communication Verbs</p>
+  </div>
+</header>
+
+<nav aria-label="Navegação da aula">
+  <div class="nav-inner">
+    <a href="#objetivos" data-section="objetivos">Objetivos</a>
+    <a href="#grammar" data-section="grammar">Grammar</a>
+    <a href="#vocab" data-section="vocab">Vocabulary</a>
+    <a href="#exercises" data-section="exercises">Exercises</a>
+    <a href="#listening" data-section="listening">Listening</a>
+    <a href="#speaking" data-section="speaking">Speaking</a>
+    <a href="#translations">Translate</a><a href="#quickReview">Quick Review</a><a href="#quiz" data-section="quiz">Quiz</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="card" id="objetivos">
+  <span class="badge">A2–B1 • INTERMEDIATE</span>
+  <h2>🎯 Objetivos da aula</h2>
+  <p>Ao terminar esta aula, você deverá ser capaz de:</p>
+  <ul class="goal-list">
+    <li>Reconhecer os principais <strong>communication verbs</strong> em inglês.</li>
+    <li>Diferenciar <strong>say, tell, speak, talk, ask e answer</strong> em contexto.</li>
+    <li>Usar esses verbos no <strong>presente simples</strong> (say / says, tell / tells…).</li>
+    <li>Formar frases no <strong>passado simples</strong> (said, told, spoke, talked, asked, answered).</li>
+    <li>Formar frases no <strong>futuro simples</strong> (will say, will tell, will speak…).</li>
+    <li>Identificar informações básicas em um pequeno áudio/texto.</li>
+  </ul>
+</section>
+
+<section class="card" id="grammar">
+  <h2>📘 1. Communication Verbs — Present Simple</h2>
+  <p>Os <strong>communication verbs</strong> são usados para indicar como as pessoas transmitem informação: <strong>say, tell, speak, talk, ask, answer</strong>. No presente simples, a 3ª pessoa do singular (he / she / it) recebe <strong>-s</strong>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Verbo</th><th>Uso</th><th>Exemplo</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>say</strong></td>
+          <td>dizer (sem destinatário)</td>
+          <td>He says he is busy.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He says he is busy." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He says he is busy." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>tell</strong></td>
+          <td>contar / dizer <em>a alguém</em> (tell + person)</td>
+          <td>She tells me the truth.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She tells me the truth." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She tells me the truth." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>speak</strong></td>
+          <td>falar (idioma, forma formal)</td>
+          <td>They speak English very well.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They speak English very well." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They speak English very well." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>talk</strong></td>
+          <td>conversar (informal)</td>
+          <td>We talk every day.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We talk every day." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We talk every day." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>ask</strong></td>
+          <td>perguntar</td>
+          <td>He asks a lot of questions.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He asks a lot of questions." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He asks a lot of questions." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td><strong>answer</strong></td>
+          <td>responder</td>
+          <td>She answers every email.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She answers every email." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She answers every email." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Diferença essencial:</strong><br>
+    <strong>say</strong> + frase (sem pessoa): <em>He said he was tired.</em><br>
+    <strong>tell</strong> + pessoa: <em>He told me he was tired.</em>
+  </div>
+
+  <h2 style="margin-top:30px">📘 2. Communication Verbs — Past Simple</h2>
+  <p>No passado simples, usamos as formas irregulares (<strong>said, told, spoke</strong>) ou regulares (<strong>talked, asked, answered</strong>).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Presente</th><th>Passado</th><th>Exemplo</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>say</td>
+          <td><strong>said</strong></td>
+          <td>He said he was tired.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He said he was tired." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He said he was tired." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>tell</td>
+          <td><strong>told</strong></td>
+          <td>She told me the news.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She told me the news." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She told me the news." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>speak</td>
+          <td><strong>spoke</strong></td>
+          <td>They spoke to the manager.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They spoke to the manager." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They spoke to the manager." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>talk</td>
+          <td><strong>talked</strong></td>
+          <td>We talked for two hours.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We talked for two hours." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We talked for two hours." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>ask</td>
+          <td><strong>asked</strong></td>
+          <td>He asked me a question.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He asked me a question." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He asked me a question." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>answer</td>
+          <td><strong>answered</strong></td>
+          <td>She answered the phone.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She answered the phone." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She answered the phone." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Negativas e perguntas no passado:</strong> usamos o auxiliar <strong>did</strong>.<br>
+    <em>He didn’t say anything. / Did she tell you?</em>
+  </div>
+
+  <h2 style="margin-top:30px">📘 3. Communication Verbs — Future Simple</h2>
+  <p>No futuro simples, todos os communication verbs usam <strong>will + base form</strong> (sem -s).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Sujeito</th><th>Forma</th><th>Exemplo</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will say</strong></td>
+          <td>I will say hello to her.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will say hello to her." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will say hello to her." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will tell</strong></td>
+          <td>She will tell us the truth.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="She will tell us the truth." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="She will tell us the truth." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will speak</strong></td>
+          <td>He will speak at the meeting.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="He will speak at the meeting." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="He will speak at the meeting." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will talk</strong></td>
+          <td>We will talk tomorrow.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="We will talk tomorrow." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="We will talk tomorrow." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will ask</strong></td>
+          <td>They will ask for help.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="They will ask for help." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="They will ask for help." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+        <tr>
+          <td>All subjects</td>
+          <td><strong>will answer</strong></td>
+          <td>I will answer your email.</td>
+          <td><div class="example-audio">
+            <button class="audio-btn" data-phrase="I will answer your email." data-accent="us">🇺🇸 US</button>
+            <button class="audio-btn" data-phrase="I will answer your email." data-accent="uk">🇬🇧 UK</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <strong>💡 Contração:</strong> I’ll say · you’ll tell · she’ll speak · we’ll talk.<br>
+    <strong>Negativa:</strong> won’t say · won’t tell · won’t speak…
+  </div>
+
+  <h2 style="margin-top:30px">🔄 4. Compare — the three tenses</h2>
+
+  <div class="example">
+    <div class="en sentence-hidden" data-reveal-text="true">He says the truth. → He said the truth. → He will say the truth.</div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+    <div class="pt">Ele diz a verdade. → Ele disse a verdade. → Ele dirá a verdade.</div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="He says the truth. He said the truth. He will say the truth." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="He says the truth. He said the truth. He will say the truth." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en sentence-hidden" data-reveal-text="true">She tells me everything. → She told me everything. → She will tell me everything.</div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+    <div class="pt">Ela me conta tudo. → Ela me contou tudo. → Ela me contará tudo.</div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="She tells me everything. She told me everything. She will tell me everything." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="She tells me everything. She told me everything. She will tell me everything." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en sentence-hidden" data-reveal-text="true">They speak English. → They spoke English. → They will speak English.</div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+    <div class="pt">Eles falam inglês. → Eles falaram inglês. → Eles falarão inglês.</div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="They speak English. They spoke English. They will speak English." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="They speak English. They spoke English. They will speak English." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en sentence-hidden" data-reveal-text="true">We talk every day. → We talked yesterday. → We will talk tomorrow.</div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+    <div class="pt">Conversamos todos os dias. → Conversamos ontem. → Conversaremos amanhã.</div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="We talk every day. We talked yesterday. We will talk tomorrow." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="We talk every day. We talked yesterday. We will talk tomorrow." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="en sentence-hidden" data-reveal-text="true">He doesn’t ask questions. → He didn’t ask questions. → He won’t ask questions.</div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+    <div class="pt">Ele não faz perguntas. → Ele não fez perguntas. → Ele não fará perguntas.</div>
+    <div class="example-audio">
+      <button class="audio-btn" data-phrase="He doesn't ask questions. He didn't ask questions. He won't ask questions." data-accent="us">🇺🇸 US</button>
+      <button class="audio-btn" data-phrase="He doesn't ask questions. He didn't ask questions. He won't ask questions." data-accent="uk">🇬🇧 UK</button>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="vocab">
+  <h2>🧠 5. Vocabulary — communication expressions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>English</th><th>Português</th><th>Áudio</th></tr></thead>
+      <tbody>
+        <tr><td>say hello</td><td>dizer olá</td><td><div class="example-audio"><button class="audio-btn" data-phrase="say hello" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="say hello" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>say goodbye</td><td>dizer adeus</td><td><div class="example-audio"><button class="audio-btn" data-phrase="say goodbye" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="say goodbye" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>say sorry</td><td>pedir desculpas</td><td><div class="example-audio"><button class="audio-btn" data-phrase="say sorry" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="say sorry" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>tell the truth</td><td>dizer a verdade</td><td><div class="example-audio"><button class="audio-btn" data-phrase="tell the truth" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="tell the truth" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>tell a story</td><td>contar uma história</td><td><div class="example-audio"><button class="audio-btn" data-phrase="tell a story" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="tell a story" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>tell a lie</td><td>contar uma mentira</td><td><div class="example-audio"><button class="audio-btn" data-phrase="tell a lie" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="tell a lie" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>speak English</td><td>falar inglês</td><td><div class="example-audio"><button class="audio-btn" data-phrase="speak English" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="speak English" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>speak to someone</td><td>falar com alguém</td><td><div class="example-audio"><button class="audio-btn" data-phrase="speak to someone" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="speak to someone" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>talk to someone</td><td>conversar com alguém</td><td><div class="example-audio"><button class="audio-btn" data-phrase="talk to someone" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="talk to someone" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>talk about</td><td>falar sobre</td><td><div class="example-audio"><button class="audio-btn" data-phrase="talk about" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="talk about" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>ask a question</td><td>fazer uma pergunta</td><td><div class="example-audio"><button class="audio-btn" data-phrase="ask a question" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="ask a question" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>ask for help</td><td>pedir ajuda</td><td><div class="example-audio"><button class="audio-btn" data-phrase="ask for help" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="ask for help" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>answer the phone</td><td>atender o telefone</td><td><div class="example-audio"><button class="audio-btn" data-phrase="answer the phone" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="answer the phone" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+        <tr><td>answer a question</td><td>responder uma pergunta</td><td><div class="example-audio"><button class="audio-btn" data-phrase="answer a question" data-accent="us">🇺🇸 US</button><button class="audio-btn" data-phrase="answer a question" data-accent="uk">🇬🇧 UK</button></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="exercises">
+  <h2>✏️ 6. Exercises</h2>
+
+  <div class="exercise">
+    <h3>Exercise 1 — Present simple</h3>
+    <p>She ______ me the truth every time.</p>
+    <select id="ex1">
+      <option value="">Choose an answer</option>
+      <option>tell</option><option>tells</option><option>told</option>
+    </select>
+    <button class="secondary" onclick="checkEx1()">Check answer</button>
+    <div id="ex1fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 2 — Past simple</h3>
+    <p>He ______ me the news yesterday.</p>
+    <select id="ex2">
+      <option value="">Choose an answer</option>
+      <option>tell</option><option>tells</option><option>told</option>
+    </select>
+    <button class="secondary" onclick="checkEx2()">Check answer</button>
+    <div id="ex2fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 3 — Future simple</h3>
+    <p>We ______ about the project tomorrow.</p>
+    <select id="ex3">
+      <option value="">Choose an answer</option>
+      <option>talk</option><option>talked</option><option>will talk</option>
+    </select>
+    <button class="secondary" onclick="checkEx3()">Check answer</button>
+    <div id="ex3fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 4 — Negative form (past)</h3>
+    <p>She ______ anything at the meeting.</p>
+    <select id="ex4">
+      <option value="">Choose an answer</option>
+      <option>doesn't say</option><option>didn't say</option><option>won't say</option>
+    </select>
+    <button class="secondary" onclick="checkEx4()">Check answer</button>
+    <div id="ex4fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 5 — Put the words in order</h3>
+    <p><strong>me / told / the / she / truth</strong></p>
+    <input id="ex5" type="text" placeholder="Type the complete sentence">
+    <button class="secondary" onclick="checkEx5()">Check answer</button>
+    <div id="ex5fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 6 — Translate into English</h3>
+    <p>"Eles falarão com o gerente amanhã."</p>
+    <input id="ex6" type="text" placeholder="Type the English sentence">
+    <button class="secondary" onclick="checkEx6()">Check answer</button>
+    <div id="ex6fb" class="feedback"></div>
+  </div>
+
+  <div class="exercise">
+    <h3>Exercise 7 — Present simple</h3>
+    <p>My manager ______ to clients every morning.</p>
+    <select id="ex7"><option value="">Choose an answer</option><option>talk</option><option>talks</option><option>talked</option></select>
+    <button class="secondary" onclick="checkExtra('ex7','talks','ex7fb','Correct! “My manager” → talks.')">Check answer</button><div id="ex7fb" class="feedback"></div>
+  </div>
+  <div class="exercise">
+    <h3>Exercise 8 — Past simple</h3>
+    <p>They ______ to the director yesterday.</p>
+    <select id="ex8"><option value="">Choose an answer</option><option>speak</option><option>spoke</option><option>will speak</option></select>
+    <button class="secondary" onclick="checkExtra('ex8','spoke','ex8fb','Correct! Past of “speak” → spoke.')">Check answer</button><div id="ex8fb" class="feedback"></div>
+  </div>
+  <div class="exercise">
+    <h3>Exercise 9 — Future simple</h3>
+    <p>She ______ you the details tomorrow.</p>
+    <select id="ex9"><option value="">Choose an answer</option><option>told</option><option>tells</option><option>will tell</option></select>
+    <button class="secondary" onclick="checkExtra('ex9','will tell','ex9fb','Correct! Future → will tell.')">Check answer</button><div id="ex9fb" class="feedback"></div>
+  </div>
+  <div class="exercise">
+    <h3>Exercise 10 — Choose the correct verb</h3>
+    <p>Please ______ me a question.</p>
+    <select id="ex10"><option value="">Choose an answer</option><option>say</option><option>ask</option><option>tell</option></select>
+    <button class="secondary" onclick="checkExtra('ex10','ask','ex10fb','Correct! We say “ask me a question”.')">Check answer</button><div id="ex10fb" class="feedback"></div>
+  </div>
+</section>
+
+<section class="card" id="listening">
+  <h2>🎧 7. Listening Practice</h2>
+  <p>Ouça o texto abaixo. Se estiver estudando sozinho, leia primeiro sem olhar a tradução. Depois responda às perguntas.</p>
+
+  <div class="audio-box">
+    <button onclick="speakListening()">🔊 Play Listening</button>
+    <button class="light" onclick="toggleTranscript()">📄 Show / Hide Transcript</button>
+    <div id="transcript" class="example">
+      <div class="en sentence-hidden" data-reveal-text="true">
+        Hi! My name is Anna. I speak three languages, and I talk to people
+        from many countries every day. At work, I often answer the phone
+        and ask clients questions. Yesterday I spoke to a very important
+        client, and he told me some great news. He said he will sign the
+        contract next week. My colleague didn’t say anything, but I think
+        she will ask for a promotion soon. Last month, my manager told us
+        the truth about the project. Tomorrow we will talk about our new
+        goals. I will tell my team everything I know. My brother never
+        tells a lie — he always tells the truth. He will speak at a
+        conference next month. After the meeting, I will answer all the
+        emails from our clients.
+      </div><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+      <div class="pt">
+        Olá! Meu nome é Anna. Eu falo três idiomas, e converso com pessoas
+        de muitos países todos os dias. No trabalho, eu frequentemente atendo
+        o telefone e faço perguntas aos clientes. Ontem eu falei com um
+        cliente muito importante, e ele me contou uma ótima notícia. Ele disse
+        que assinará o contrato na próxima semana. Meu colega não disse nada,
+        mas acho que ela pedirá uma promoção em breve. No mês passado, meu
+        gerente nos contou a verdade sobre o projeto. Amanhã falaremos sobre
+        nossas novas metas. Eu contarei à minha equipe tudo o que sei. Meu
+        irmão nunca conta mentira — ele sempre diz a verdade. Ele falará numa
+        conferência no próximo mês. Depois da reunião, responderei todos os
+        e-mails dos nossos clientes.
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <h3>Listening Questions</h3>
+    <p><strong>1.</strong> How many languages does Anna speak?</p>
+    <select id="l1">
+      <option value="">Choose</option><option>Two</option><option>Three</option><option>Four</option>
+    </select>
+
+    <p><strong>2.</strong> What does she often do at work?</p>
+    <select id="l2">
+      <option value="">Choose</option><option>Write emails</option><option>Answer the phone</option><option>Give presentations</option>
+    </select>
+
+    <p><strong>3.</strong> Who did she speak to yesterday?</p>
+    <select id="l3">
+      <option value="">Choose</option><option>Her manager</option><option>An important client</option><option>Her brother</option>
+    </select>
+
+    <p><strong>4.</strong> What did the client tell her?</p>
+    <select id="l4">
+      <option value="">Choose</option><option>Bad news</option><option>Great news</option><option>Nothing</option>
+    </select>
+
+    <p><strong>5.</strong> What will the client do next week?</p>
+    <select id="l5">
+      <option value="">Choose</option><option>Sign the contract</option><option>Call her</option><option>Travel</option>
+    </select>
+
+    <p><strong>6.</strong> What will her colleague probably ask for?</p>
+    <select id="l6">
+      <option value="">Choose</option><option>A vacation</option><option>A promotion</option><option>A new project</option>
+    </select>
+
+    <p><strong>7.</strong> What did the manager tell them last month?</p>
+    <select id="l7">
+      <option value="">Choose</option><option>A lie</option><option>The truth about the project</option><option>A story</option>
+    </select>
+
+    <p><strong>8.</strong> What will they talk about tomorrow?</p>
+    <select id="l8">
+      <option value="">Choose</option><option>New goals</option><option>Vacation plans</option><option>New clients</option>
+    </select>
+
+    <p><strong>9.</strong> What does her brother never do?</p>
+    <select id="l9">
+      <option value="">Choose</option><option>Tell a lie</option><option>Speak English</option><option>Ask questions</option>
+    </select>
+
+    <p><strong>10.</strong> What will she do after the meeting?</p>
+    <select id="l10">
+      <option value="">Choose</option><option>Talk to her manager</option><option>Answer emails</option><option>Call her brother</option>
+    </select>
+
+    <button class="secondary" onclick="checkListening()">Check Listening</button>
+    <div id="lfb" class="feedback"></div>
+  </div>
+</section>
+
+<section class="card speaking-card" id="speaking">
+  <h2>🗣️ 8. Speaking Practice</h2>
+  <p>Agora é hora de usar o inglês. Use <strong>communication verbs</strong> nos três tempos: presente, passado e futuro.</p>
+
+  <div class="example">
+    <strong>Model:</strong><br>
+    <span class="en sentence-hidden" data-reveal-text="true">I speak English every day. Yesterday I spoke to my teacher. Tomorrow I will speak to my boss. I always tell the truth, but my friend told a lie last week. I will ask a question in class tomorrow.</span><button type="button" class="reveal-btn sentence-toggle" aria-expanded="false">👁️ Show sentence</button>
+  </div>
+
+  <h3>Your turn!</h3>
+  <p>Fale em inglês por aproximadamente <strong>30–45 segundos</strong> usando communication verbs nos três tempos:</p>
+  <ol>
+    <li>What languages do you speak? (present)</li>
+    <li>Who did you talk to yesterday? (past)</li>
+    <li>Who will you speak to tomorrow? (future)</li>
+    <li>Do you always tell the truth?</li>
+    <li>Did you ask any questions today?</li>
+    <li>Will you answer your emails later?</li>
+  </ol>
+
+  <textarea id="speakingNotes" placeholder="Você pode escrever suas respostas aqui antes de falar..."></textarea>
+  <button onclick="saveSpeaking()">💾 Save My Practice</button>
+  <div id="speakFb" class="feedback"></div>
+</section>
+
+
+<section class="card" id="translations">
+  <h2>✍️ Translate into English / Traduza</h2>
+  <p>Escreva sua resposta primeiro. Depois clique para conferir uma sugestão.</p>
+  <div class="lesson-block">
+    <div class="translation-row"><label>1. Ela me conta a verdade.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="She tells me the truth.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>2. Eu falo inglês todos os dias.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="I speak English every day.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>3. Nós conversamos ontem.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="We talked yesterday.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>4. Ele me disse a notícia.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="He told me the news.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>5. Ela fez uma pergunta.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="She asked a question.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>6. Eles responderão ao e-mail.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="They will answer the email.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>7. Nós falaremos com o gerente amanhã.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="We will speak to the manager tomorrow.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>8. Ele não disse nada.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="He didn't say anything.">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>9. Você me contou a história?</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="Did you tell me the story?">Show suggested answer</button><div class="answer-feedback"></div></div>
+    <div class="translation-row"><label>10. Eles pedirão ajuda.</label><input class="practice-input" placeholder="Write your sentence in English"><button class="reveal-btn" data-answer="They will ask for help.">Show suggested answer</button><div class="answer-feedback"></div></div>
+  </div>
+</section>
+
+<section class="card" id="quickReview">
+  <h2>⭐ Quick review · Resumo para memorizar</h2>
+  <div class="quick-review-grid">
+    <div class="example"><strong>PRESENT — BASE / -S</strong><br> I say hello. — Eu digo olá.<br>She tells the truth. — Ela diz a verdade.<br>They speak English. — Eles falam inglês.</div>
+    <div class="example"><strong>PAST — IRREGULAR / -ED</strong><br>He said nothing. — Ele não disse nada.<br>She told me the news. — Ela me contou a notícia.<br>We talked yesterday. — Conversamos ontem.</div>
+    <div class="example"><strong>FUTURE — WILL + BASE</strong><br>I will ask a question. — Farei uma pergunta.<br>They will speak tomorrow. — Eles falarão amanhã.<br>She will answer soon. — Ela responderá em breve.</div>
+  </div>
+  <div class="tip"><strong>Memorize estas estruturas:</strong><br>
+  • Present affirmative: Subject + verb (+ s/es for he/she/it).<br>
+  • Present negative: Subject + don't/doesn't + base verb.<br>
+  • Present question: Do/Does + subject + base verb?<br>
+  • Past affirmative: Subject + past form (said, told, spoke, talked, asked, answered).<br>
+  • Past negative/question: didn't + base verb / Did + subject + base verb?<br>
+  • Future: Subject + will + base verb; negative: won't + base verb; question: Will + subject + base verb?<br><br>
+  <strong>Important:</strong> use <em>say + words/idea</em>, but <em>tell + person</em>. Use <em>ask a question</em> and <em>answer a question</em>.</div>
+</section>
+
+<section class="card" id="quiz">
+  <h2>🎮 9. Interactive Quiz</h2>
+  <p>10 questões. Escolha uma alternativa. O feedback aparece imediatamente. <em>As questões são embaralhadas a cada tentativa.</em></p>
+
+  <div id="quizContainer"></div>
+
+  <div class="score">
+    <div>YOUR SCORE</div>
+    <strong id="score">0 / 10</strong>
+    <p id="scoreMessage">Complete o quiz para ver seu resultado.</p>
+    <button class="light" onclick="restartQuiz()">🔄 Restart Quiz</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🏁 Lesson Challenge</h2>
+  <p>Sem consultar o conteúdo, tente dizer em inglês:</p>
+  <div class="example">
+    <strong>"I speak English every day. Yesterday I spoke to my friend. Tomorrow I will speak to my teacher. I always tell the truth. Last week I told a funny story. Next week I will ask for help."</strong>
+  </div>
+  <p class="small">Objetivo: produzir uma pequena apresentação usando <strong>communication verbs</strong> nos três tempos simples.</p>
+</section>
+
+</main>
+
+<footer>
+  Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+  <span class="copyright">© English VClass • Edson D'Aguiar</span>
+  • WhatsApp ➡️ <a href="https://wa.me/5541991725009" target="_blank" rel="noopener">Contato</a>
+</footer>
+
+<script>
+
+/* ---------- INDIVIDUAL SENTENCE SHOW / HIDE CONTROLS ---------- */
+function addSentenceReveal(target, label='sentence') {
+  if (!target || target.dataset.individualReveal === '1') return;
+  const content = document.createElement('span');
+  content.className = 'revealable-sentence sentence-hidden';
+  while (target.firstChild) content.appendChild(target.firstChild);
+  target.appendChild(content);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'reveal-btn individual-sentence-toggle';
+  button.textContent = '👁️ Show ' + label;
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', () => {
+    const hidden = content.classList.toggle('sentence-hidden');
+    button.textContent = hidden ? '👁️ Show ' + label : '🙈 Hide ' + label;
+    button.setAttribute('aria-expanded', String(!hidden));
+  });
+  target.appendChild(button);
+  target.dataset.individualReveal = '1';
+}
+
+function installIndividualSentenceControls() {
+  // Grammar: each English example in the Present, Past and Future tables.
+  document.querySelectorAll('#grammar table tbody tr').forEach(row => {
+    const exampleCell = row.cells[2];
+    if (exampleCell && /[.!?]/.test(exampleCell.textContent)) addSentenceReveal(exampleCell);
+  });
+  // Short expressions in the vocabulary list can also be revealed for recall practice.
+  document.querySelectorAll('#vocab table tbody tr td:first-child').forEach(cell => {
+    if (cell.textContent.trim()) addSentenceReveal(cell, 'expression');
+  });
+  // English examples in grammar tips, speaking model and quick review.
+  document.querySelectorAll('#grammar .tip em, #quickReview .example').forEach(el => {
+    if (el.closest('#quickReview')) {
+      const lines = el.innerHTML.split(/<br\s*\/?\s*>/i);
+      el.innerHTML = lines.map(line => {
+        const plain = line.replace(/<[^>]*>/g, '').trim();
+        if (!/[.!?]/.test(plain) || /^(PRESENT|PAST|FUTURE)/i.test(plain)) return line;
+        return '<span class="quick-review-sentence">' + line + '</span>';
+      }).join('<br>');
+      el.querySelectorAll('.quick-review-sentence').forEach(node => addSentenceReveal(node));
+    } else if (el.textContent.trim()) addSentenceReveal(el);
+  });
+  // Listening: split the English transcript into independently revealable sentences.
+  const transcript = document.querySelector('#transcript .en');
+  if (transcript && !transcript.dataset.splitForReveal) {
+    const text = transcript.textContent.replace(/\s+/g, ' ').trim();
+    const sentences = text.match(/[^.!?]+[.!?]+(?:[”’"])?/g) || [text];
+    transcript.textContent = '';
+    sentences.forEach(sentence => {
+      const line = document.createElement('span');
+      line.className = 'listening-sentence';
+      line.textContent = sentence.trim() + ' ';
+      addSentenceReveal(line);
+      transcript.appendChild(line);
+      transcript.appendChild(document.createElement('br'));
+    });
+    transcript.classList.remove('sentence-hidden');
+    transcript.dataset.splitForReveal = '1';
+  }
+  // Each English prompt in the speaking task.
+  document.querySelectorAll('#speaking ol li').forEach(li => addSentenceReveal(li));
+}
+installIndividualSentenceControls();
+
+/* ---------- VCLASS MATCHING LESSON FEATURES ---------- */
+document.querySelectorAll('.sentence-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const sentence=btn.previousElementSibling;
+    const hidden=sentence.classList.toggle('sentence-hidden');
+    btn.textContent=hidden?'👁️ Show sentence':'🙈 Hide sentence';
+    btn.setAttribute('aria-expanded',String(!hidden));
+  });
+});
+document.querySelectorAll('.translation-row .reveal-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const row=btn.closest('.translation-row');
+    const attempt=row.querySelector('input').value.trim();
+    const feedback=row.querySelector('.answer-feedback');
+    feedback.textContent=(attempt?'Your attempt: '+attempt+' | ':'')+'Suggested answer: “'+btn.dataset.answer+'”';
+  });
+});
+function checkExtra(selectId,answer,feedbackId,message){
+  const value=document.getElementById(selectId).value;
+  setFeedback(feedbackId,value===answer,value===answer?message:'Try again. Review the tense and subject.');
+}
+
+/* ---------- AUDIO ---------- */
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.audio-btn');
+  if (!btn) return;
+  e.stopPropagation();
+  const phrase = btn.dataset.phrase;
+  const accent = btn.dataset.accent || 'us';
+  if (!phrase) return;
+
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(phrase);
+  utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+  utterance.rate = 0.85;
+  utterance.pitch = 1.0;
+
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length > 0) {
+    const found = voices.find(v => v.lang.startsWith(accent === 'uk' ? 'en-GB' : 'en-US'));
+    if (found) utterance.voice = found;
+  }
+
+  btn.classList.add('playing');
+  utterance.onend = () => btn.classList.remove('playing');
+  utterance.onerror = () => btn.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+});
+
+/* ---------- FEEDBACK HELPER ---------- */
+function setFeedback(id, correct, text){
+  const el=document.getElementById(id);
+  el.className='feedback '+(correct?'correct':'wrong');
+  el.textContent=(correct?'🟢 ':'🔴 ')+text;
+}
+
+/* ---------- PROGRESS ---------- */
+const SECTIONS = ['objetivos','grammar','vocab','exercises','listening','speaking','quiz'];
+const sectionState = {};
+SECTIONS.forEach(s => sectionState[s] = false);
+
+function markSectionDone(id){
+  if (sectionState[id]) return;
+  sectionState[id] = true;
+  const link = document.querySelector('nav a[data-section="'+id+'"]');
+  if (link) link.classList.add('done');
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = SECTIONS.filter(s => sectionState[s]).length;
+  const pct = Math.round((done / SECTIONS.length) * 100);
+  document.getElementById('globalProgress').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct;
+}
+
+document.querySelectorAll('#exercises .exercise button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('exercises'));
+});
+document.querySelectorAll('#listening button').forEach(btn => {
+  btn.addEventListener('click', () => markSectionDone('listening'));
+});
+document.querySelector('#speaking button')?.addEventListener('click', () => markSectionDone('speaking'));
+
+/* ---------- EXERCISES ---------- */
+function checkEx1(){
+  const v=document.getElementById('ex1').value;
+  setFeedback('ex1fb',v==='tells','Correct! “She tells me the truth every time.”');
+  if(v!=='tells') document.getElementById('ex1fb').textContent='🔴 Try again. “She” → tells.';
+  markSectionDone('exercises');
+}
+function checkEx2(){
+  const v=document.getElementById('ex2').value;
+  setFeedback('ex2fb',v==='told','Correct! “He told me the news yesterday.”');
+  if(v!=='told') document.getElementById('ex2fb').textContent='🔴 Try again. Past of “tell” → told.';
+  markSectionDone('exercises');
+}
+function checkEx3(){
+  const v=document.getElementById('ex3').value;
+  setFeedback('ex3fb',v==='will talk','Correct! “We will talk about the project tomorrow.”');
+  if(v!=='will talk') document.getElementById('ex3fb').textContent='🔴 Try again. Future → will talk.';
+  markSectionDone('exercises');
+}
+function checkEx4(){
+  const v=document.getElementById('ex4').value;
+  setFeedback('ex4fb',v==="didn't say",'Correct! “She didn\'t say anything at the meeting.”');
+  if(v!=="didn't say") document.getElementById('ex4fb').textContent='🔴 Try again. Negative past → didn’t say.';
+  markSectionDone('exercises');
+}
+function checkEx5(){
+  const v=document.getElementById('ex5').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok=v==='she told me the truth';
+  setFeedback('ex5fb',ok,'Correct! Subject + told + person + complement.');
+  if(!ok) document.getElementById('ex5fb').textContent='🔴 Try again. Start with the subject: “She”.';
+  markSectionDone('exercises');
+}
+function checkEx6(){
+  const v=document.getElementById('ex6').value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  const ok=v==='they will speak to the manager tomorrow' || v==="they'll speak to the manager tomorrow";
+  setFeedback('ex6fb',ok,'Correct! “They will speak to the manager tomorrow.”');
+  if(!ok) document.getElementById('ex6fb').textContent='🔴 Try again. Use “will speak” for the future.';
+  markSectionDone('exercises');
+}
+
+/* ---------- LISTENING ---------- */
+function speakListening(){
+  if(!('speechSynthesis' in window)){
+    alert('Seu navegador não oferece reprodução de voz neste momento.');
+    return;
+  }
+  const text="Hi! My name is Anna. I speak three languages, and I talk to people from many countries every day. At work, I often answer the phone and ask clients questions. Yesterday I spoke to a very important client, and he told me some great news. He said he will sign the contract next week. My colleague didn't say anything, but I think she will ask for a promotion soon. Last month, my manager told us the truth about the project. Tomorrow we will talk about our new goals. I will tell my team everything I know. My brother never tells a lie — he always tells the truth. He will speak at a conference next month. After the meeting, I will answer all the emails from our clients.";
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US'; u.rate=.88;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  markSectionDone('listening');
+}
+function toggleTranscript(){
+  const t=document.getElementById('transcript');
+  t.style.display=t.style.display==='block'?'none':'block';
+  markSectionDone('listening');
+}
+function checkListening(){
+  let score=0;
+  if(document.getElementById('l1').value==='Three') score++;
+  if(document.getElementById('l2').value==='Answer the phone') score++;
+  if(document.getElementById('l3').value==='An important client') score++;
+  if(document.getElementById('l4').value==='Great news') score++;
+  if(document.getElementById('l5').value==='Sign the contract') score++;
+  if(document.getElementById('l6').value==='A promotion') score++;
+  if(document.getElementById('l7').value==='The truth about the project') score++;
+  if(document.getElementById('l8').value==='New goals') score++;
+  if(document.getElementById('l9').value==='Tell a lie') score++;
+  if(document.getElementById('l10').value==='Answer emails') score++;
+  const ok=score===10;
+  const msg=ok?'Excellent! 10/10 correct.':'You got '+score+'/10. Review the transcript and try again.';
+  setFeedback('lfb',ok,msg);
+  markSectionDone('listening');
+}
+
+/* ---------- SPEAKING ---------- */
+function saveSpeaking(){
+  const box=document.getElementById('speakingNotes');
+  const fb=document.getElementById('speakFb');
+  if(box.value.trim().length<10){
+    setFeedback('speakFb',false,'Write a few sentences first, then practice speaking them aloud.');
+  }else{
+    setFeedback('speakFb',true,'Great! Now read your sentences aloud and try to speak without looking.');
+    localStorage.setItem('englishVclassCommVerbsSpeaking',box.value);
+  }
+  markSectionDone('speaking');
+}
+
+/* ---------- QUIZ (RANDOMIZED) ---------- */
+const baseQuestions=[
+ {q:'Choose the correct present form: "She ___ me the truth every time."',a:['tell','tells','told','will tell'],c:1,e:'“She” → tells.'},
+ {q:'Choose the correct past form: "He ___ me the news yesterday."',a:['tell','tells','told','will tell'],c:2,e:'Past of “tell” → told.'},
+ {q:'Choose the correct future form: "We ___ about the project tomorrow."',a:['talk','talked','will talk','talks'],c:2,e:'Future → will talk.'},
+ {q:'"They ___ English very well." (present)',a:['speaks','speak','spoke','will speak'],c:1,e:'“They” → speak.'},
+ {q:'"Yesterday she ___ to the manager." (past)',a:['speaks','spoke','will speak','speak'],c:1,e:'Past of “speak” → spoke.'},
+ {q:'"I ___ answer your email later." (future)',a:['will','did','do','am'],c:0,e:'Future → will answer.'},
+ {q:'Which is correct? "He ___ a question in class."',a:['ask','asks','asked','will ask'],c:1,e:'“He” in the present → asks.'},
+ {q:'Negative past: "She ___ anything at the meeting."',a:["doesn't say","didn't say","won't say","don't say"],c:1,e:'Past negative → didn’t say.'},
+ {q:'Which verb does NOT take a person directly?',a:['tell','say','ask','answer'],c:1,e:'Say does not take a person directly: say + clause (not “say me”).'},
+ {q:'Translate: "Nós falaremos amanhã."',a:['We speak tomorrow.','We spoke tomorrow.','We will speak tomorrow.','We are speaking tomorrow.'],c:2,e:'Future → We will speak tomorrow.'}
+];
+
+let questions = [];
+let quizScore=0;
+let answered=0;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(){
+  questions = shuffle(baseQuestions).map(q => {
+    const pairs = q.a.map((text, idx) => ({text, correct: idx === q.c}));
+    const shuffledPairs = shuffle(pairs);
+    const newOptions = shuffledPairs.map(p => p.text);
+    const newCorrect = shuffledPairs.findIndex(p => p.correct);
+    return { q: q.q, a: newOptions, c: newCorrect, e: q.e };
+  });
+}
+
+function renderQuiz(){
+  buildQuestions();
+  const c=document.getElementById('quizContainer');
+  c.innerHTML='';
+  questions.forEach((item,i)=>{
+    const box=document.createElement('div');
+    box.className='exercise';
+    box.innerHTML='<h3>Question '+(i+1)+'</h3><p><strong>'+item.q+'</strong></p>';
+    item.a.forEach((ans,j)=>{
+      const b=document.createElement('button');
+      b.className='option';
+      b.textContent=String.fromCharCode(65+j)+') '+ans;
+      b.onclick=()=>answerQuiz(i,j,box);
+      box.appendChild(b);
+    });
+    const f=document.createElement('div');
+    f.className='feedback';
+    f.id='qfb'+i;
+    box.appendChild(f);
+    c.appendChild(box);
+  });
+  updateScore();
+}
+
+function answerQuiz(i,j,box){
+  const buttons=box.querySelectorAll('.option');
+  if([...buttons].some(b=>b.disabled)) return;
+  buttons.forEach(b=>b.disabled=true);
+  const correct=j===questions[i].c;
+  buttons[j].classList.add(correct?'correct':'wrong');
+  if(!correct) buttons[questions[i].c].classList.add('correct');
+  if(correct) quizScore++;
+  answered++;
+  const fb=document.getElementById('qfb'+i);
+  fb.className='feedback '+(correct?'correct':'wrong');
+  fb.textContent=(correct?'🟢 Correct! ':'🔴 Not quite. ')+questions[i].e;
+  updateScore();
+  if(answered===10) markSectionDone('quiz');
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=quizScore+' / 10';
+  const msg=document.getElementById('scoreMessage');
+  if(answered===0) msg.textContent='Complete o quiz para ver seu resultado.';
+  else if(answered<10) msg.textContent='Keep going! '+answered+' of 10 answered.';
+  else if(quizScore===10) msg.textContent='🏆 Excellent! Perfect score!';
+  else if(quizScore>=8) msg.textContent='👏 Great job! Review the questions you missed.';
+  else if(quizScore>=6) msg.textContent='👍 Good start! Review the lesson and try again.';
+  else msg.textContent='📚 Keep practicing. Review the lesson and restart the quiz.';
+}
+
+function restartQuiz(){
+  quizScore=0; answered=0; renderQuiz();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+}
+
+renderQuiz();
+
+/* ---------- INTERSECTION OBSERVER for first three sections ---------- */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      if (['objetivos','grammar','vocab'].includes(id)) markSectionDone(id);
+    }
+  });
+}, { threshold: 0.35 });
+['objetivos','grammar','vocab'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) observer.observe(el);
+});
+
+const saved=localStorage.getItem('englishVclassCommVerbsSpeaking');
+if(saved) document.getElementById('speakingNotes').value=saved;
+
+updateProgress();
+</script>
+
+</div>
+</body>
+</html>
