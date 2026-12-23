@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Modal Verbs · Past, Present &amp; Future · A2 Practice</title>
+  <style>
+    /* === RESET & GLOBAL === */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: #1e2b3c;
+    }
+
+    .app-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      box-shadow: 0 20px 40px rgba(0, 20, 40, 0.15), 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 24px 20px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    /* === TYPOGRAPHY === */
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; color: #0b2b4b; margin-bottom: 0.25rem; line-height: 1.2; }
+
+    .subhead {
+      font-size: 1.1rem; font-weight: 500; color: #2d4f6e; margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+
+    .level-badge {
+      background: #1e5f8e; color: white; font-size: 0.8rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 40px; letter-spacing: 0.3px;
+    }
+
+    /* === FLASHCARD CARD === */
+    .card {
+      background: #ffffff; border-radius: 32px; padding: 24px 20px;
+      box-shadow: 0 10px 30px -8px rgba(0, 30, 60, 0.2);
+      margin-bottom: 24px; border: 1px solid #d9e2ec; transition: all 0.2s;
+    }
+
+    .card-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.3rem; font-weight: 600; color: #0b2b4b;
+      margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+    }
+
+    .card-title span:first-child { display: flex; align-items: center; gap: 8px; }
+
+    .counter {
+      background: #eef4fb; color: #1e5f8e; padding: 6px 16px;
+      border-radius: 30px; font-size: 0.9rem; font-weight: 600;
+    }
+
+    /* === FLASHCARD CONTENT === */
+    .flashcard {
+      background: #f9fcff; border-radius: 24px; padding: 28px 22px; min-height: 200px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; border: 2px solid #cbdae9;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02); transition: transform 0.2s;
+    }
+
+    .flashcard-question {
+      font-size: 1.5rem; font-weight: 600; color: #0b2b4b;
+      line-height: 1.4; margin-bottom: 16px; word-break: break-word;
+    }
+
+    .flashcard-example {
+      font-size: 1.15rem; color: #2d4f6e; font-weight: 400; line-height: 1.5;
+      background: #e3edf7; padding: 14px 18px; border-radius: 18px;
+      width: 100%; max-width: 550px; border-left: 6px solid #1e5f8e; text-align: left;
+    }
+
+    .flashcard-example strong { color: #0b2b4b; font-weight: 700; }
+
+    .flashcard-example .highlight {
+      background: #d9eaff; padding: 2px 8px; border-radius: 12px;
+      font-weight: 600; color: #0a3e62;
+    }
+
+    /* === NAVIGATION BUTTONS === */
+    .nav-buttons { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+
+    .btn {
+      border: none; background: #ffffff; font-family: inherit; font-size: 1.1rem;
+      font-weight: 600; padding: 14px 24px; border-radius: 50px; cursor: pointer;
+      transition: all 0.15s ease; display: inline-flex; align-items: center;
+      justify-content: center; gap: 8px; flex: 1; border: 1.5px solid #cbdae9;
+      color: #1e3f5e; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn:active { transform: scale(0.97); background: #e6f0fa; }
+
+    .btn-primary {
+      background: #1e5f8e; border-color: #1e5f8e; color: white;
+      box-shadow: 0 8px 16px -6px rgba(30, 95, 142, 0.4);
+    }
+
+    .btn-primary:active { background: #154a6f; }
+    .btn:disabled { opacity: 0.4; pointer-events: none; transform: none; }
+
+    /* === QUIZ SECTION === */
+    .quiz-section {
+      background: #ffffff; border-radius: 32px; padding: 24px 20px;
+      box-shadow: 0 10px 30px -8px rgba(0, 30, 60, 0.15);
+      border: 1px solid #d9e2ec; margin-bottom: 24px;
+    }
+
+    .quiz-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+    }
+
+    .quiz-header h2 {
+      font-size: 1.4rem; font-weight: 700; color: #0b2b4b;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .score-pill {
+      background: #1e5f8e; color: white; padding: 6px 18px;
+      border-radius: 40px; font-weight: 600; font-size: 1rem;
+    }
+
+    .quiz-question {
+      font-size: 1.4rem; font-weight: 600; color: #1e2b3c;
+      margin-bottom: 20px; line-height: 1.4;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+
+    .quiz-option {
+      background: #f3f8fe; border: 2px solid #cbdae9; border-radius: 60px;
+      padding: 16px 22px; font-size: 1.2rem; font-weight: 500; color: #1e3f5e;
+      cursor: pointer; transition: all 0.1s ease; text-align: left;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02); line-height: 1.4; word-break: break-word;
+    }
+
+    .quiz-option:active { transform: scale(0.99); }
+
+    .quiz-option.correct {
+      background: #d4f0d4; border-color: #1e8b1e; color: #0a4a0a;
+      font-size: 1.4rem; font-weight: 700; padding: 18px 24px;
+    }
+
+    .quiz-option.wrong {
+      background: #ffe0e0; border-color: #b81e1e; color: #7a0a0a;
+      font-size: 1.4rem; font-weight: 700; padding: 18px 24px;
+    }
+
+    .quiz-option.correct::before { content: "✓"; font-size: 1.8rem; color: #1e8b1e; margin-right: 8px; }
+    .quiz-option.wrong::before { content: "✗"; font-size: 1.8rem; color: #b81e1e; margin-right: 8px; }
+
+    .quiz-option.disabled { pointer-events: none; opacity: 0.8; }
+
+    .explanation-box {
+      background: #eef4fb; border-radius: 20px; padding: 20px 22px; margin-top: 18px;
+      border-left: 8px solid #1e5f8e; font-size: 1.1rem; line-height: 1.5; color: #1e2b3c;
+    }
+
+    .explanation-box strong { color: #0b2b4b; font-weight: 700; }
+
+    .explanation-box .highlight {
+      background: #d9eaff; padding: 2px 8px; border-radius: 12px;
+      font-weight: 600; color: #0a3e62;
+    }
+
+    /* === QUIZ CONTROLS === */
+    .quiz-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 20px; flex-wrap: wrap; gap: 12px;
+    }
+
+    .score-summary { font-size: 1.2rem; font-weight: 600; color: #1e3f5e; }
+    .score-summary span { color: #1e5f8e; font-size: 1.6rem; font-weight: 800; }
+
+    .btn-restart {
+      background: #ffffff; border: 2px solid #1e5f8e; color: #1e5f8e;
+      padding: 12px 28px; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    .btn-restart:active { background: #e6f0fa; transform: scale(0.96); }
+
+    .btn-next {
+      background: #1e5f8e; border: 2px solid #1e5f8e; color: white;
+      padding: 12px 28px; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 16px -6px rgba(30, 95, 142, 0.4);
+    }
+
+    .btn-next:active { background: #154a6f; transform: scale(0.96); }
+    .btn-next:disabled { opacity: 0.4; pointer-events: none; transform: none; }
+
+    /* === HIDDEN / UTILITY === */
+    .hidden { display: none !important; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 550px) {
+      .app-container { padding: 16px 12px 22px; border-radius: 32px; }
+      h1 { font-size: 1.7rem; }
+      .flashcard-question { font-size: 1.3rem; }
+      .flashcard-example { font-size: 1rem; padding: 12px 14px; }
+      .quiz-option { font-size: 1.1rem; padding: 14px 18px; }
+      .quiz-option.correct, .quiz-option.wrong { font-size: 1.2rem; padding: 16px 18px; }
+      .quiz-question { font-size: 1.2rem; }
+      .btn { font-size: 1rem; padding: 12px 16px; }
+      .btn-next, .btn-restart { font-size: 1rem; padding: 10px 20px; }
+    }
+
+    @media (max-width: 380px) {
+      .btn { font-size: 0.9rem; padding: 10px 12px; }
+      .quiz-option { font-size: 1rem; padding: 12px 14px; }
+      .btn-next, .btn-restart { font-size: 0.9rem; padding: 8px 16px; }
+    }
+
+    /* === TOPIC NAV & LESSON BLOCKS === */
+    .topic-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+    .topic-nav a { text-decoration: none; background: #eef4fb; color: #1e5f8e; border: 1px solid #cbdae9; border-radius: 30px; padding: 9px 14px; font-weight: 700; }
+    .topic-nav a:hover { background: #d9eaff; }
+    .lesson-block { background: #f9fcff; border: 1px solid #cbdae9; border-radius: 22px; padding: 20px; margin: 14px 0; }
+    .lesson-block h3 { color: #0b2b4b; margin-bottom: 10px; font-size: 1.2rem; }
+    .lesson-block p, .lesson-block li { font-size: 1.04rem; line-height: 1.6; }
+    .lesson-block ul { padding-left: 22px; }
+    .example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .example { background: #e3edf7; border-left: 5px solid #1e5f8e; border-radius: 14px; padding: 14px; }
+    .example strong { color: #0b2b4b; }
+    .pt-note { color: #45627d; font-size: .96rem; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; background: #fff; }
+    th, td { padding: 12px; border: 1px solid #d9e2ec; text-align: left; vertical-align: top; }
+    th { background: #e3edf7; color: #0b2b4b; }
+    td:first-child { font-weight: 700; color: #1e5f8e; }
+    .practice-input { width: 100%; padding: 12px; border: 1.5px solid #cbdae9; border-radius: 14px; font: inherit; color: #1e2b3c; margin: 7px 0 12px; }
+    .answer-feedback { font-weight: 700; margin-top: 8px; min-height: 24px; }
+    footer { font-size: .95rem; line-height: 1.8; } footer a { color: #1e5f8e; font-weight: 700; text-decoration: none; }
+    @media (max-width: 550px) { .lesson-block { padding: 15px; } .topic-nav a { font-size: .9rem; } }
+
+    .audio-controls { display: inline-flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+    .audio-btn { border: 1px solid #9bb8d2; background: #fff; color: #174b73; border-radius: 18px; padding: 5px 10px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+    .audio-btn:hover { background: #e3edf7; }
+    .word-order { background: #f2f7fc; border: 1px solid #cbdbea; border-radius: 18px; padding: 16px; margin: 14px 0; }
+    .word-order h4 { color: #0b2b4b; margin-bottom: 10px; }
+    .order-flow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+    .order-part { background: #fff; border: 1px solid #b8cde0; border-radius: 10px; padding: 9px 12px; font-weight: 600; }
+    .order-part.verb { background: #d9eaff; border: 2px solid #1e5f8e; color: #07395d; font-weight: 800; }
+    .order-arrow { font-weight: 800; color: #1e5f8e; }
+    .order-caption { font-size: .92rem; color: #405a72; margin-top: 5px; }
+
+    .reveal-btn { border: 1px solid #b8cde0; background: #f7fbff; color: #174b73; border-radius: 16px; padding: 5px 10px; font-size: .8rem; font-weight: 700; cursor: pointer; margin: 4px 4px 4px 0; }
+    .reveal-btn:hover { background: #e3edf7; }
+    .practice-question { padding: 10px 0; border-bottom: 1px solid #e4ebf2; }
+    .quick-tip { background: #f2f7fc; border-left: 4px solid #24618f; border-radius: 10px; padding: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <h1>🧩 Modal Verbs: Past, Present &amp; Future</h1>
+  <div class="subhead"><span>Grammar in Use · Flashcards + Practical English + Quiz</span><span class="level-badge">A2</span></div>
+  <div class="topic-nav" aria-label="Lesson navigation">
+    <a href="#overview">Overview</a>
+    <a href="#present">Present</a>
+    <a href="#past">Past</a>
+    <a href="#future">Future</a>
+    <a href="#compare">Compare</a>
+    <a href="#practice">Practice</a>
+    <a href="#quizSection">Quiz</a>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="card" id="overview">
+    <div class="card-title"><span>📘 What are modal verbs?</span><span class="counter">A2</span></div>
+    <div class="flashcard">
+      <div class="flashcard-question">Modal verbs express ability, permission, obligation, possibility and advice.</div>
+      <div class="flashcard-example">
+        We use <strong>can, may, must, should, might, will</strong> in the present. In the past and future, some modals change form.
+        <br><br>
+        <div class="example-grid">
+          <div class="example"><strong class="audio-target">I can speak English.</strong><br>Eu sei falar inglês.</div>
+          <div class="example"><strong class="audio-target">May I come in?</strong><br>Posso entrar?</div>
+          <div class="example"><strong class="audio-target">You must wear a seatbelt.</strong><br>Você tem que usar cinto de segurança.</div>
+          <div class="example"><strong class="audio-target">You should drink more water.</strong><br>Você deveria beber mais água.</div>
+          <div class="example"><strong class="audio-target">It might rain today.</strong><br>Pode chover hoje.</div>
+          <div class="example"><strong class="audio-target">I could swim when I was five.</strong><br>Eu sabia nadar quando tinha cinco anos.</div>
+          <div class="example"><strong class="audio-target">I had to work last Saturday.</strong><br>Eu tive que trabalhar no sábado passado.</div>
+          <div class="example"><strong class="audio-target">I will be able to help you tomorrow.</strong><br>Eu poderei te ajudar amanhã.</div>
+        </div>
+      </div>
+    </div>
+    <div class="lesson-block">
+      <h3>Key rule / Regra principal</h3>
+      <div class="example-grid">
+        <div class="example"><strong>Present:</strong><br>can, may, must, should, might</div>
+        <div class="example"><strong>Past:</strong><br>could, might have, had to, should have, was/were able to</div>
+        <div class="example"><strong>Future:</strong><br>will be able to, will have to, will be allowed to</div>
+        <div class="example"><strong>No -s:</strong><br>He can swim (NOT "He cans swim")</div>
+        <div class="example"><strong>No do/does:</strong><br>Can he swim? (NOT "Does he can swim?")</div>
+        <div class="example"><strong>No "to":</strong><br>I must go (NOT "I must to go")</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENT -->
+  <section class="card" id="present">
+    <div class="card-title"><span>🔵 1. Present Simple — can, may, must, should, might</span><span class="counter">Present</span></div>
+    <p class="pt-note">Use modals in the present to express ability, permission, obligation, advice and possibility.</p>
+
+    <div class="word-order">
+      <h4>👁️ Word order — Affirmative</h4>
+      <div class="order-flow">
+        <span class="order-part">SUBJECT<br><small>I</small></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part verb">MODAL<br><strong>can</strong></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part">BASE VERB<br><small>speak</small></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part">COMPLEMENT<br><small>English</small></span>
+      </div>
+      <p class="order-caption">Subject + modal + base verb + complement. The main verb never changes form.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Modal</th><th>Meaning</th><th>Example</th><th>Tradução</th></tr>
+        <tr><td>can</td><td>ability / permission</td><td class="audio-target">I can speak English.</td><td>Eu sei falar inglês.</td></tr>
+        <tr><td>may</td><td>formal permission / possibility</td><td class="audio-target">May I come in?</td><td>Posso entrar?</td></tr>
+        <tr><td>must</td><td>strong obligation</td><td class="audio-target">You must wear a seatbelt.</td><td>Você tem que usar cinto de segurança.</td></tr>
+        <tr><td>should</td><td>advice / recommendation</td><td class="audio-target">You should drink more water.</td><td>Você deveria beber mais água.</td></tr>
+        <tr><td>might</td><td>possibility</td><td class="audio-target">It might rain today.</td><td>Pode chover hoje.</td></tr>
+      </table>
+    </div>
+
+    <div class="lesson-block">
+      <h3>⚠️ Common mistakes</h3>
+      <p><strong class="audio-target">He can swim.</strong> <span style="color:#b81e1e">(NOT "He cans swim.")</span></p>
+      <p><strong class="audio-target">Can he swim?</strong> <span style="color:#b81e1e">(NOT "Does he can swim?")</span></p>
+      <p><strong class="audio-target">I must go.</strong> <span style="color:#b81e1e">(NOT "I must to go.")</span></p>
+    </div>
+  </section>
+
+  <!-- PAST -->
+  <section class="card" id="past">
+    <div class="card-title"><span>🟡 2. Past Simple — could, might have, had to, should have, was/were able to</span><span class="counter">Past</span></div>
+    <p class="pt-note">In the past, some modals have their own form (could, might, should have) and others use a substitute (had to, was/were able to).</p>
+
+    <div class="word-order">
+      <h4>👁️ Word order — Past</h4>
+      <div class="order-flow">
+        <span class="order-part">SUBJECT<br><small>I</small></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part verb">PAST MODAL<br><strong>could</strong></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part">BASE VERB<br><small>swim</small></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part">COMPLEMENT<br><small>when I was five</small></span>
+      </div>
+      <p class="order-caption">Subject + past modal + base verb + complement.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Present</th><th>Past</th><th>Example</th><th>Tradução</th></tr>
+        <tr><td>can</td><td>could</td><td class="audio-target">I could swim when I was five.</td><td>Eu sabia nadar quando tinha cinco anos.</td></tr>
+        <tr><td>may</td><td>might have + past participle</td><td class="audio-target">She might have missed the bus.</td><td>Ela pode ter perdido o ônibus.</td></tr>
+        <tr><td>must</td><td>had to</td><td class="audio-target">I had to work last Saturday.</td><td>Eu tive que trabalhar no sábado passado.</td></tr>
+        <tr><td>should</td><td>should have + past participle</td><td class="audio-target">You should have called me.</td><td>Você deveria ter me ligado.</td></tr>
+        <tr><td>can (specific past moment)</td><td>was/were able to</td><td class="audio-target">She was able to finish the project.</td><td>Ela conseguiu terminar o projeto.</td></tr>
+      </table>
+    </div>
+
+    <div class="lesson-block">
+      <h3>⚠️ Difference: could vs was/were able to</h3>
+      <p><strong>Could</strong> = general ability in the past: <em class="audio-target">I could swim when I was young.</em></p>
+      <p><strong>Was/were able to</strong> = managed to do something in a specific situation: <em class="audio-target">I was able to finish the exam yesterday.</em></p>
+    </div>
+  </section>
+
+  <!-- FUTURE -->
+  <section class="card" id="future">
+    <div class="card-title"><span>🟢 3. Future Simple — will be able to, will have to, will be allowed to</span><span class="counter">Future</span></div>
+    <p class="pt-note">Modals do not have their own future form. We use substitutes with <strong>will</strong>.</p>
+
+    <div class="word-order">
+      <h4>👁️ Word order — Future</h4>
+      <div class="order-flow">
+        <span class="order-part">SUBJECT<br><small>I</small></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part verb">WILL<br><strong>will</strong></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part verb">BE ABLE TO<br><strong>be able to</strong></span>
+        <span class="order-arrow">+</span>
+        <span class="order-part">BASE VERB<br><small>help</small></span>
+      </div>
+      <p class="order-caption">Subject + will + be able to / have to / be allowed to + base verb.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Present</th><th>Future</th><th>Example</th><th>Tradução</th></tr>
+        <tr><td>can</td><td>will be able to</td><td class="audio-target">I will be able to help you tomorrow.</td><td>Eu poderei te ajudar amanhã.</td></tr>
+        <tr><td>may/can (permission)</td><td>will be allowed to</td><td class="audio-target">You will be allowed to enter at 9 am.</td><td>Você terá permissão para entrar às 9h.</td></tr>
+        <tr><td>must/have to</td><td>will have to</td><td class="audio-target">We will have to study more.</td><td>Nós teremos que estudar mais.</td></tr>
+        <tr><td>may/might (possibility)</td><td>may/might (unchanged)</td><td class="audio-target">It may rain tomorrow.</td><td>Pode chover amanhã.</td></tr>
+        <tr><td>should</td><td>should (unchanged)</td><td class="audio-target">You should call her later.</td><td>Você deveria ligar para ela mais tarde.</td></tr>
+      </table>
+    </div>
+
+    <div class="lesson-block">
+      <h3>⚠️ Common mistake</h3>
+      <p><strong class="audio-target">She will be able to help.</strong> <span style="color:#b81e1e">(NOT "She will can help.")</span></p>
+      <p>Modals never appear with "will" or "to".</p>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="card" id="compare">
+    <div class="card-title"><span>🔄 4. Compare — the three tenses</span><span class="counter">Compare</span></div>
+    <p class="pt-note">See how modal verbs change across the three tenses.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Present</th><th>Past</th><th>Future</th></tr>
+        <tr><td class="audio-target">I can swim.</td><td class="audio-target">I could swim when I was young.</td><td class="audio-target">I will be able to swim next summer.</td></tr>
+        <tr><td class="audio-target">I must work today.</td><td class="audio-target">I had to work yesterday.</td><td class="audio-target">I will have to work tomorrow.</td></tr>
+        <tr><td class="audio-target">She may come.</td><td class="audio-target">She might have come.</td><td class="audio-target">She may come tomorrow.</td></tr>
+        <tr><td class="audio-target">You should rest.</td><td class="audio-target">You should have rested.</td><td class="audio-target">You should rest tomorrow.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="card" id="practice">
+    <div class="card-title"><span>💼 5. Practice — Choose the Correct Modal</span><span class="counter">A2</span></div>
+    <p class="pt-note">Complete the sentences with the correct modal verb.</p>
+
+    <div class="lesson-block">
+      <h3>Complete the sentences / Complete as frases</h3>
+      <div id="completeQuestions">
+        <div class="practice-question">1. She _____ speak three languages. (can / could / will be able to)<br>
+          <select class="practice-input" id="p1"><option value="">Choose...</option><option>can</option><option>could</option><option>will be able to</option></select>
+        </div>
+        <div class="practice-question">2. When I was a child, I _____ ride a bike. (can / could / will be able to)<br>
+          <select class="practice-input" id="p2"><option value="">Choose...</option><option>can</option><option>could</option><option>will be able to</option></select>
+        </div>
+        <div class="practice-question">3. Tomorrow we _____ study for the exam. (must / had to / will have to)<br>
+          <select class="practice-input" id="p3"><option value="">Choose...</option><option>must</option><option>had to</option><option>will have to</option></select>
+        </div>
+        <div class="practice-question">4. Yesterday I _____ work late. (must / had to / will have to)<br>
+          <select class="practice-input" id="p4"><option value="">Choose...</option><option>must</option><option>had to</option><option>will have to</option></select>
+        </div>
+        <div class="practice-question">5. You _____ drink more water. (can / should / must)<br>
+          <select class="practice-input" id="p5"><option value="">Choose...</option><option>can</option><option>should</option><option>must</option></select>
+        </div>
+        <div class="practice-question">6. It _____ rain today. (can / might / must)<br>
+          <select class="practice-input" id="p6"><option value="">Choose...</option><option>can</option><option>might</option><option>must</option></select>
+        </div>
+        <div class="practice-question">7. She _____ have missed the bus. (could / might / must)<br>
+          <select class="practice-input" id="p7"><option value="">Choose...</option><option>could</option><option>might</option><option>must</option></select>
+        </div>
+        <div class="practice-question">8. You _____ have called me. (should / could / must)<br>
+          <select class="practice-input" id="p8"><option value="">Choose...</option><option>should</option><option>could</option><option>must</option></select>
+        </div>
+        <div class="practice-question">9. She _____ able to finish the project. (was / were / is)<br>
+          <select class="practice-input" id="p9"><option value="">Choose...</option><option>was</option><option>were</option><option>is</option></select>
+        </div>
+        <div class="practice-question">10. I _____ be able to help you tomorrow. (will / am / do)<br>
+          <select class="practice-input" id="p10"><option value="">Choose...</option><option>will</option><option>am</option><option>do</option></select>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="checkPractice">Check answers ✓</button>
+      <div class="answer-feedback" id="practiceFeedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz-section" id="quizSection">
+    <div class="quiz-header">
+      <h2>🧠 Modal Verbs Quiz</h2>
+      <div class="score-pill" id="scoreDisplay">0 / 0</div>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="explanation-box hidden" id="explanationBox"></div>
+    <div class="quiz-controls">
+      <div class="score-summary">Score: <span id="scoreSpan">0</span> / <span id="totalSpan">10</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-next hidden" id="nextQuestionBtn">Next Question ▶</button>
+        <button class="btn-restart" id="restartQuizBtn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK REVIEW -->
+  <div class="lesson-block">
+    <h3>⭐ Quick review · Resumo para memorizar</h3>
+    <div class="example-grid">
+      <div class="example"><strong>PRESENT</strong><br><span class="audio-target">I can speak English.</span><br><span class="audio-target">You must wear a seatbelt.</span><br><span class="audio-target">You should drink more water.</span></div>
+      <div class="example"><strong>PAST</strong><br><span class="audio-target">I could swim when I was five.</span><br><span class="audio-target">I had to work last Saturday.</span><br><span class="audio-target">You should have called me.</span></div>
+      <div class="example"><strong>FUTURE</strong><br><span class="audio-target">I will be able to help you tomorrow.</span><br><span class="audio-target">We will have to study more.</span><br><span class="audio-target">You will be allowed to enter at 9 am.</span></div>
+    </div>
+    <div class="quick-tip">
+      <strong>Remember:</strong><br>
+      • Modals never take -s: <em>He can swim.</em><br>
+      • Modals never use do/does: <em>Can he swim?</em><br>
+      • Modals never use "to": <em>I must go.</em><br>
+      • Past of can → <em>could</em> (general) / <em>was able to</em> (specific)<br>
+      • Past of must → <em>had to</em><br>
+      • Future of can → <em>will be able to</em><br>
+      • Future of must → <em>will have to</em>
+    </div>
+  </div>
+
+  <footer style="text-align:center;margin-top:40px;color:#777;">
+    Inglês Profissional • Preparação para Exames • Cambridge • IELTS • TOEFL • Duolingo English Test (DET)<br>
+    <span class="copyright">© English VClass • Edson D'Aguiar</span>
+    • WhatsApp ➡️<a href="https://wa.me/5541991725009" target="_blank">• VClass English •</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* ============================================================
+     AUDIO + SHOW/HIDE SENTENCE BUTTONS
+     ============================================================ */
+  function addSpeechButtons(target) {
+    const phrase = target.textContent.trim();
+    if (!phrase || target.dataset.audioAdded) return;
+    target.dataset.audioAdded = '1';
+
+    const wrap = document.createElement('span');
+    wrap.className = 'audio-controls';
+
+    ['US', 'UK'].forEach(accent => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'audio-btn';
+      b.textContent = '🔊 ' + accent;
+      b.title = 'Listen in English (' + (accent === 'US' ? 'American' : 'British') + ')';
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!('speechSynthesis' in window)) {
+          alert('Audio speech is not supported in this browser.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(phrase);
+        u.lang = accent === 'US' ? 'en-US' : 'en-GB';
+        u.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices();
+        const voice = voices.find(v => v.lang.toLowerCase() === u.lang.toLowerCase())
+                   || voices.find(v => v.lang.toLowerCase().startsWith(accent === 'US' ? 'en-us' : 'en-gb'));
+        if (voice) u.voice = voice;
+        window.speechSynthesis.speak(u);
+      });
+      wrap.appendChild(b);
+    });
+
+    target.style.visibility = 'hidden';
+
+    const reveal = document.createElement('button');
+    reveal.type = 'button';
+    reveal.className = 'reveal-btn';
+    reveal.textContent = '👁️ Show sentence';
+    reveal.setAttribute('aria-expanded', 'false');
+    reveal.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hidden = target.style.visibility === 'hidden';
+      target.style.visibility = hidden ? 'visible' : 'hidden';
+      reveal.textContent = hidden ? '🙈 Hide sentence' : '👁️ Show sentence';
+      reveal.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+    });
+
+    target.insertAdjacentElement('afterend', reveal);
+    target.insertAdjacentElement('afterend', wrap);
+  }
+
+  function installAudioButtons() {
+    document.querySelectorAll('.audio-target').forEach(addSpeechButtons);
+  }
+
+  /* ============================================================
+     QUIZ DATA — 10 questions about modal verbs
+     ============================================================ */
+  const questions = [
+    {
+      q: 'Choose the correct present form: "She ___ speak three languages."',
+      o: ['can', 'could', 'will be able to', 'must'],
+      c: 0,
+      e: 'Present ability → <span class="highlight">can</span>. Example: <strong>"She can speak three languages."</strong>'
+    },
+    {
+      q: 'Choose the correct past form: "When I was young, I ___ swim very well."',
+      o: ['can', 'could', 'will be able to', 'must'],
+      c: 1,
+      e: 'Past ability → <span class="highlight">could</span>. Example: <strong>"I could swim very well."</strong>'
+    },
+    {
+      q: 'Choose the correct future form: "Next year I ___ travel more."',
+      o: ['can', 'could', 'will be able to', 'must'],
+      c: 2,
+      e: 'Future ability → <span class="highlight">will be able to</span>. Example: <strong>"I will be able to travel more."</strong>'
+    },
+    {
+      q: '"I ___ work last Saturday." (past obligation)',
+      o: ['must', 'had to', 'will have to', 'could'],
+      c: 1,
+      e: 'Past obligation → <span class="highlight">had to</span>. Example: <strong>"I had to work last Saturday."</strong>'
+    },
+    {
+      q: '"Tomorrow we ___ study for the exam." (future obligation)',
+      o: ['must', 'had to', 'will have to', 'can'],
+      c: 2,
+      e: 'Future obligation → <span class="highlight">will have to</span>. Example: <strong>"We will have to study for the exam."</strong>'
+    },
+    {
+      q: 'Which is correct for past regret?',
+      o: ['You should call her.', 'You should have called her.', 'You should calling her.', 'You should to call her.'],
+      c: 1,
+      e: 'Past regret → <span class="highlight">should have + past participle</span>. Example: <strong>"You should have called her."</strong>'
+    },
+    {
+      q: 'Which sentence expresses possibility?',
+      o: ['You must go.', 'It might rain.', 'You can swim.', 'You should rest.'],
+      c: 1,
+      e: '<span class="highlight">Might</span> = possibility. Example: <strong>"It might rain."</strong>'
+    },
+    {
+      q: 'Question form with "can" (you):',
+      o: ['Do you can swim?', 'Can you swim?', 'Are you can swim?', 'You can swim?'],
+      c: 1,
+      e: 'Modals do not use do/does → <strong>"Can you swim?"</strong>'
+    },
+    {
+      q: 'Negative of "must" in the present:',
+      o: ["don't must", "mustn't", "didn't must", "won't must"],
+      c: 1,
+      e: 'Negative → <span class="highlight">mustn\'t</span>. Example: <strong>"You mustn\'t smoke here."</strong>'
+    },
+    {
+      q: 'Which sentence is correct in the future?',
+      o: ['She will can help.', 'She will be able to help.', 'She cans help.', 'She will could help.'],
+      c: 1,
+      e: 'Future of "can" → <span class="highlight">will be able to</span>. Example: <strong>"She will be able to help."</strong>'
+    }
+  ];
+
+  let index = 0, score = 0, answered = false;
+  const qEl = document.getElementById('quizQuestion');
+  const opts = document.getElementById('quizOptions');
+  const exp = document.getElementById('explanationBox');
+  const display = document.getElementById('scoreDisplay');
+  const scoreSpan = document.getElementById('scoreSpan');
+  const total = document.getElementById('totalSpan');
+  const next = document.getElementById('nextQuestionBtn');
+
+  function update() {
+    display.textContent = score + ' / ' + (index + (answered ? 1 : 0));
+    scoreSpan.textContent = score;
+    total.textContent = questions.length;
+  }
+
+  function load() {
+    answered = false;
+    const q = questions[index];
+    qEl.textContent = (index + 1) + '. ' + q.q;
+    opts.innerHTML = '';
+    exp.classList.add('hidden');
+    next.classList.add('hidden');
+    q.o.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-option';
+      b.textContent = t;
+      b.addEventListener('click', () => answer(i));
+      opts.appendChild(b);
+    });
+    update();
+  }
+
+  function answer(choice) {
+    if (answered) return;
+    answered = true;
+    const q = questions[index];
+    [...opts.children].forEach((b, i) => {
+      b.classList.add('disabled');
+      if (i === q.c) b.classList.add('correct');
+      else if (i === choice) b.classList.add('wrong');
+    });
+    if (choice === q.c) score++;
+    exp.innerHTML = '<strong>📖 Explanation:</strong> ' + q.e;
+    exp.classList.remove('hidden');
+    next.textContent = index === questions.length - 1 ? 'See Results 🏁' : 'Next Question ▶';
+    next.classList.remove('hidden');
+    update();
+  }
+
+  function finish() {
+    qEl.textContent = '🎉 Quiz completed!';
+    opts.innerHTML = '';
+    const pct = Math.round(score / questions.length * 100);
+    exp.innerHTML = '<strong>Your final score:</strong> ' + score + ' out of ' + questions.length + ' (' + pct + '%)<br><br>' + (pct >= 75 ? '🌟 Great job!' : '💪 Keep practicing!');
+    exp.classList.remove('hidden');
+    display.textContent = score + ' / ' + questions.length;
+    next.classList.add('hidden');
+  }
+
+  next.addEventListener('click', () => {
+    if (index < questions.length - 1) {
+      index++;
+      load();
+    } else {
+      finish();
+    }
+  });
+
+  document.getElementById('restartQuizBtn').addEventListener('click', () => {
+    index = 0;
+    score = 0;
+    load();
+  });
+
+  /* ============================================================
+     PRACTICE — complete the sentences
+     ============================================================ */
+  document.getElementById('checkPractice').addEventListener('click', () => {
+    const answers = ['can','could','will have to','had to','should','might','might','should','was','will'];
+    let correct = 0, missing = 0;
+    answers.forEach((ans, i) => {
+      const v = document.getElementById('p' + (i + 1)).value;
+      if (!v) missing++;
+      if (v === ans) correct++;
+    });
+    const f = document.getElementById('practiceFeedback');
+    f.textContent = missing
+      ? ('Responda às ' + missing + ' questão(ões) restantes. Você já acertou ' + correct + '/10.')
+      : (correct + '/10 correct. ' + (correct === 10 ? 'Excellent work!' : 'Revise as respostas e tente novamente.'));
+  });
+
+  /* ============================================================
+     SMOOTH SCROLL NAV
+     ============================================================ */
+  document.querySelectorAll('.topic-nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) {
+        e.preventDefault();
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  load();
+  installAudioButtons();
+})();
+</script>
+</body>
+</html>
