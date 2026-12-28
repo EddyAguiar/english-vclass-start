@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voicemail Message Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .audio-container {
+            margin: 20px 0;
+            text-align: center;
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        audio {
+            width: 100%;
+            max-width: 400px;
+            margin: 10px auto;
+        }
+        
+        .audio-note {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+        
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .options {
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .option:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .option.correct-answer {
+            background-color: #d4edda;
+            color: #155724;
+            font-weight: bold;
+            border-left: 5px solid #28a745;
+        }
+        
+        .option.wrong-answer {
+            background-color: #f8d7da;
+            color: #721c24;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .option.selected {
+            background-color: #d4e6f1;
+            font-weight: bold;
+            border-left: 5px solid #007bff;
+        }
+        
+        .feedback {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .explanation {
+            background-color: #e2e3e5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .next-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+        
+        .next-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .transcript {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .score-container {
+            text-align: center;
+            font-size: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .restart-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+            transition: background-color 0.3s;
+        }
+        
+        .restart-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .progress {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Voicemail Message Quiz</h1>
+    
+    <div class="quiz-container">
+        <!-- Audio Player Section -->
+        <div class="audio-container">
+            <h3>Listen to the voicemail:</h3>
+            <audio controls>
+                <!-- REPLACE THIS WITH YOUR AUDIO FILE LINK -->
+                <source src="LE_listening_A1_A_voicemail_message.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <p class="audio-note">Listen carefully before answering the questions.</p>
+        </div>
+        
+        <div class="transcript">
+            <h2>Transcript</h2>
+            <p><strong>John:</strong> Hi, this is John. Thanks for calling. I'm not here at the moment, so please leave a message and I'll call you back.</p>
+            <p><strong>Marina:</strong> Hi, John, this is Marina Silva calling from Old Time Toys. Your colleague Alex gave me your phone number. She said you can help me.</p>
+            <p>I need some information on your new products. Could you please call me when you are back in the office? My phone number is 0-2-0-8, 6-5-5-7-6-2-1.</p>
+            <p>Also, can you please email me your new brochure and information about your prices? My email address is Marina, that's M-A-R-I-N-A, dot Silva, S-I-L-V-A, at O-L-D-T-I-M-E hyphen toys dot com.</p>
+            <p>Thanks a lot. I look forward to hearing from you.</p>
+        </div>
+        
+        <div class="progress">Question <span id="current-question">1</span> of <span id="total-questions">5</span></div>
+        
+        <div id="question1" class="question-container">
+            <div class="question">1. Who gave John's phone number to Marina?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, 'a) John', 'b) Alex', 1)">a) John</div>
+                <div class="option" onclick="checkAnswer(this, 'b) Alex', 'b) Alex', 1)">b) Alex</div>
+                <div class="option" onclick="checkAnswer(this, 'c) Marina', 'b) Alex', 1)">c) Marina</div>
+                <div class="option" onclick="checkAnswer(this, 'd) Silva', 'b) Alex', 1)">d) Silva</div>
+            </div>
+            <div id="feedback1" class="feedback"></div>
+            <div id="explanation1" class="explanation">
+                <p><strong>Explanation:</strong> In the voicemail, Marina clearly says "Your colleague Alex gave me your phone number." This is a direct reference to who provided John's contact information. Alex is John's colleague who connected Marina with John.</p>
+                <p><strong>Example:</strong> This is similar to when a friend gives your number to someone who needs to contact you. The person calling would say "Your friend [name] gave me your number."</p>
+            </div>
+        </div>
+        
+        <div id="question2" class="question-container" style="display:none;">
+            <div class="question">2. What does Marina want from John?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, 'a) A job interview', 'b) Information about new products', 2)">a) A job interview</div>
+                <div class="option" onclick="checkAnswer(this, 'b) Information about new products', 'b) Information about new products', 2)">b) Information about new products</div>
+                <div class="option" onclick="checkAnswer(this, 'c) A meeting with Alex', 'b) Information about new products', 2)">c) A meeting with Alex</div>
+                <div class="option" onclick="checkAnswer(this, 'd) Technical support', 'b) Information about new products', 2)">d) Technical support</div>
+            </div>
+            <div id="feedback2" class="feedback"></div>
+            <div id="explanation2" class="explanation">
+                <p><strong>Explanation:</strong> Marina states "I need some information on your new products" in her message. She's specifically asking for details about what new items John's company is offering.</p>
+                <p><strong>Example:</strong> This is a common business scenario where one company contacts another to learn about their latest offerings, similar to when you might ask a store clerk about new arrivals in their collection.</p>
+            </div>
+        </div>
+        
+        <div id="question3" class="question-container" style="display:none;">
+            <div class="question">3. What's Marina's phone number?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, 'a) 0208 6557621', 'a) 0208 6557621', 3)">a) 0208 6557621</div>
+                <div class="option" onclick="checkAnswer(this, 'b) 0208 6557261', 'a) 0208 6557621', 3)">b) 0208 6557261</div>
+                <div class="option" onclick="checkAnswer(this, 'c) 0208 5567621', 'a) 0208 6557621', 3)">c) 0208 5567621</div>
+                <div class="option" onclick="checkAnswer(this, 'd) 0208 6575621', 'a) 0208 6557621', 3)">d) 0208 6575621</div>
+            </div>
+            <div id="feedback3" class="feedback"></div>
+            <div id="explanation3" class="explanation">
+                <p><strong>Explanation:</strong> Marina spells out her number clearly: "0-2-0-8, 6-5-5-7-6-2-1." When written continuously without hyphens, this becomes 0208 6557621.</p>
+                <p><strong>Example:</strong> In phone communications, especially in messages, people often say numbers digit by digit to ensure clarity, similar to how you might carefully spell out an email address to avoid mistakes.</p>
+            </div>
+        </div>
+        
+        <div id="question4" class="question-container" style="display:none;">
+            <div class="question">4. What's Marina's email address?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, 'a) marina.silva@oldtime-toys.com', 'a) marina.silva@oldtime-toys.com', 4)">a) marina.silva@oldtime-toys.com</div>
+                <div class="option" onclick="checkAnswer(this, 'b) marina.silva@oldtime_toys.com', 'a) marina.silva@oldtime-toys.com', 4)">b) marina.silva@oldtime_toys.com</div>
+                <div class="option" onclick="checkAnswer(this, 'c) marina.silva@old-times-toys.com', 'a) marina.silva@oldtime-toys.com', 4)">c) marina.silva@old-times-toys.com</div>
+                <div class="option" onclick="checkAnswer(this, 'd) marina.silva@oldtime.toys.com', 'a) marina.silva@oldtime-toys.com', 4)">d) marina.silva@oldtime.toys.com</div>
+            </div>
+            <div id="feedback4" class="feedback"></div>
+            <div id="explanation4" class="explanation">
+                <p><strong>Explanation:</strong> Marina spells out her email: "Marina, that's M-A-R-I-N-A, dot Silva, S-I-L-V-A, at O-L-D-T-I-M-E hyphen toys dot com." This translates to marina.silva@oldtime-toys.com.</p>
+                <p><strong>Example:</strong> Business emails often follow the pattern firstname.lastname@company-domain.com. Note the hyphen in "oldtime-toys" which is different from underscores or other separators.</p>
+            </div>
+        </div>
+        
+        <div id="question5" class="question-container" style="display:none;">
+            <div class="question">5. What does "I look forward to hearing from you" mean?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(this, 'a) Never contact me again', 'b) I expect a reply soon', 5)">a) Never contact me again</div>
+                <div class="option" onclick="checkAnswer(this, 'b) I expect a reply soon', 'b) I expect a reply soon', 5)">b) I expect a reply soon</div>
+                <div class="option" onclick="checkAnswer(this, 'c) I will call you later', 'b) I expect a reply soon', 5)">c) I will call you later</div>
+                <div class="option" onclick="checkAnswer(this, 'd) I don't want to talk to you', 'b) I expect a reply soon', 5)">d) I don't want to talk to you</div>
+            </div>
+            <div id="feedback5" class="feedback"></div>
+            <div id="explanation5" class="explanation">
+                <p><strong>Explanation:</strong> "I look forward to hearing from you" is a polite, professional way to indicate you expect a response. It's commonly used in business communications to close messages while prompting a reply.</p>
+                <p><strong>Example:</strong> Similar phrases include "Looking forward to your response" or "I await your reply." These are all professional ways to indicate you expect the recipient to get back to you, without being demanding.</p>
+            </div>
+        </div>
+        
+        <button id="next-btn" class="next-btn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
+    
+    <div id="score-container" class="score-container">
+        <h2>Quiz Completed!</h2>
+        <p>Your score: <span id="score">0</span> out of <span id="total">5</span></p>
+        <p>Percentage: <span id="percentage">0</span>%</p>
+        <button class="restart-btn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+    
+    <script>
+        let currentQuestion = 1;
+        let totalQuestions = 5;
+        let score = 0;
+        let answered = false;
+        
+        function checkAnswer(selectedElement, selectedOption, correctAnswer, questionNum) {
+            if (answered) return; // Prevent multiple answers
+            
+            answered = true;
+            
+            // Highlight all correct answers
+            const options = selectedElement.parentElement.querySelectorAll('.option');
+            options.forEach(opt => {
+                if (opt.textContent.trim() === correctAnswer) {
+                    opt.classList.add('correct-answer');
+                } else if (opt !== selectedElement) {
+                    opt.classList.add('wrong-answer');
+                }
+            });
+            
+            // Mark selected option
+            selectedElement.classList.add('selected');
+            
+            // Show feedback
+            const feedbackElement = document.getElementById(`feedback${questionNum}`);
+            if (selectedOption === correctAnswer) {
+                feedbackElement.innerHTML = `<div class="feedback correct">
+                    <span style="font-size:24px">✅ CORRECT!</span><br>
+                    ${selectedOption}
+                </div>`;
+                score++;
+            } else {
+                feedbackElement.innerHTML = `<div class="feedback incorrect">
+                    <span style="font-size:24px">❌ INCORRECT!</span><br>
+                    You selected: ${selectedOption}<br>
+                    Correct answer: <span class="correct-answer">${correctAnswer}</span>
+                </div>`;
+            }
+            
+            // Show explanation
+            document.getElementById(`explanation${questionNum}`).style.display = 'block';
+            
+            // Enable next button
+            document.getElementById('next-btn').disabled = false;
+        }
+        
+        function nextQuestion() {
+            answered = false;
+            
+            // Hide current question
+            document.getElementById(`question${currentQuestion}`).style.display = 'none';
+            
+            // If not last question, show next question
+            if (currentQuestion < totalQuestions) {
+                currentQuestion++;
+                document.getElementById(`question${currentQuestion}`).style.display = 'block';
+                document.getElementById('current-question').textContent = currentQuestion;
+                document.getElementById('next-btn').disabled = true;
+            } else {
+                // If last question, show score
+                showScore();
+            }
+        }
+        
+        function showScore() {
+            document.querySelector('.quiz-container').style.display = 'none';
+            document.getElementById('score-container').style.display = 'block';
+            document.getElementById('score').textContent = score;
+            document.getElementById('total').textContent = totalQuestions;
+            const percentage = Math.round((score / totalQuestions) * 100);
+            document.getElementById('percentage').textContent = percentage;
+        }
+        
+        function restartQuiz() {
+            // Reset variables
+            currentQuestion = 1;
+            score = 0;
+            answered = false;
+            
+            // Hide all questions except first
+            for (let i = 1; i <= totalQuestions; i++) {
+                document.getElementById(`question${i}`).style.display = 'none';
+                document.getElementById(`feedback${i}`).innerHTML = '';
+                document.getElementById(`explanation${i}`).style.display = 'none';
+                
+                // Clear option classes
+                const options = document.querySelectorAll(`#question${i} .option`);
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct-answer', 'wrong-answer');
+                });
+            }
+            
+            document.getElementById('question1').style.display = 'block';
+            document.getElementById('current-question').textContent = 1;
+            document.getElementById('next-btn').disabled = true;
+            
+            // Show quiz container and hide score
+            document.querySelector('.quiz-container').style.display = 'block';
+            document.getElementById('score-container').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
